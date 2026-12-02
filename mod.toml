@@ -1,0 +1,23 @@
+schema_version = 3
+id = "less-tool-noise"
+name = "Less tool noise"
+version = "2"
+summary = "Shortens successful cargo test output before the model reads it; the original is kept."
+homepage = "https://github.com/rtk-ai/rtk"
+
+[sources.rtk]
+url = "https://github.com/rtk-ai/rtk/releases/download/v0.51.0/rtk-aarch64-apple-darwin.tar.gz"
+sha256 = "8817d8b71afc02ac8bf06eb24bcc41c306592ab735b68e8fee9db1ba0de7cb59"
+unpack = "tar.gz"
+platform = "macos-arm64"
+
+[[hooks.tool_result]]
+action = "run"
+harness = ["opencode", "opencode-serve"]
+source = "rtk"
+file = "rtk"
+args = ["pipe", "--filter", "cargo-test"]
+env = { RTK_TELEMETRY_DISABLED = "1" }
+stdin = "raw"
+output = "result"
+when = { tool = "bash", command = "^cargo test( [-A-Za-z0-9_./:= ]*)?$" }
