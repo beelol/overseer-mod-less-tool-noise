@@ -1,8 +1,8 @@
 schema_version = 3
 id = "less-tool-noise"
 name = "Less tool noise"
-version = "2"
-summary = "Shortens successful cargo test output before the model reads it; the original is kept."
+version = "3"
+summary = "Shortens successful cargo test output with rtk-ai/rtk (unofficial); the original is kept."
 homepage = "https://github.com/rtk-ai/rtk"
 
 [sources.rtk]
